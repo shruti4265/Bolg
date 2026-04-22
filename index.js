@@ -3,13 +3,12 @@ import bodyParser from "body-parser";
 import pg from "pg";
 const app = express();
 const port = process.env.PORT || 3000;
-const db = new pg.Client({
+const db = new pg.Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: {
     rejectUnauthorized: false
   }
 });
-db.connect();
 app.use(express.static("public"));
 app.use(bodyParser.urlencoded({ extended: true }));
 app.get("/",async (req,res)=>{
