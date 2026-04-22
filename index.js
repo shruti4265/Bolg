@@ -72,6 +72,29 @@ app.post ("/compose",async (req,res)=>{
         res.status(500).send("Failed to add post.");
     }
 });
+app.get("/edit/:post_index", async (req, res) => {
+  try {
+    const id = parseInt(req.params.post_index) + 1;
+    const result = await db.query("SELECT * FROM posts WHERE id = $1", [id]);
+    const { title, content } = result.rows[0];
+    res.render("edit.ejs", { title, content, index: req.params.post_index });
+  } catch (err) {
+    console.log(err);
+    res.status(500).send("Error fetching post for editing.");
+  }
+});
+
+app.post("/update/:post_index", async (req, res) => {
+  try {
+    const id = parseInt(req.params.post_index) + 1;
+    const { title, content } = req.body;
+    await db.query("UPDATE posts SET title = $1, content = $2 WHERE id = $3", [title, content, id]);
+    res.redirect("/");
+  } catch (err) {
+    console.log(err);
+    res.status(500).send("Error updating post.");
+  }
+});
 app.listen(port,()=>{
     console.log(`Listining on port ${port}`);
 });
