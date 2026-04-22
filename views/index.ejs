@@ -7,6 +7,7 @@
                 <p><%= posts[i].content ? posts[i].content.split(" ").slice(0, 20).join(" ") :"" %>...</p>
                 <div class="post-actions">
                     <a href="/read-more/<%= i  %>" class=" point read-more ">Read More</a>
+                    <a href="/edit/<%= i %>"><i class="fa-solid fa-pen-to-square point"></i></a>
                     <a href="/delete/<%= i  %>"><i class="fa-solid fa-trash point"></i></a>
                 </div>
             </div>
